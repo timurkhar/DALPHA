@@ -1,0 +1,61 @@
+/* Standalone holding surface. It reuses the panel language of the other
+   boundary states so the page still reads as the site, and it only touches
+   tokens the light theme actually redefines on .public-shell.theme-light. */
+.page {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 62vh;
+}
+
+.panel {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 560px;
+  padding: clamp(28px, 5vw, 56px) clamp(18px, 4vw, 44px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-section, 8px);
+  background: var(--material-cognitive-field-soft), var(--surface-section, var(--panel));
+  text-align: center;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+}
+
+.brandArt {
+  width: auto;
+  height: clamp(34px, 8vw, 44px);
+}
+
+.brand strong {
+  color: var(--text);
+  font: 650 clamp(15px, 4vw, 19px) / 1.1 var(--font-sans, var(--sans));
+  letter-spacing: .18em;
+}
+
+.tagline {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--secondary);
+  font-size: clamp(12px, 3.2vw, 13.5px);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.headline {
+  margin: 4px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line, var(--border));
+  width: 100%;
+  color: var(--text);
+  font-size: clamp(24px, 7vw, 34px);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -.04em;
+}

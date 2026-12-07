@@ -1,0 +1,6 @@
+services:
+  dalpha:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:${DALPHA_PORT:-3129}:3129"

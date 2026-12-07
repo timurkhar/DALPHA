@@ -1,0 +1,86 @@
+.trenchRating {
+  --trench-signal: color-mix(in srgb, var(--entity-account) 86%, var(--text));
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  justify-items: center;
+  gap: 8px;
+  padding: 0 2px 8px;
+}
+
+.trenchRating[data-measured="false"] { opacity: .48; }
+.trenchRating[data-tone="podium"] { --trench-signal: var(--amber); }
+
+.trenchTrack {
+  position: absolute;
+  z-index: 0;
+  right: 11px;
+  bottom: 1px;
+  left: 11px;
+  height: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--text-tertiary) 18%, transparent);
+}
+
+.trenchTrack > i {
+  display: block;
+  width: var(--trench-fill);
+  height: 100%;
+  background: var(--trench-signal);
+  transition: width 220ms ease;
+}
+
+.trenchMark {
+  position: relative;
+  z-index: 1;
+  width: 23px;
+  height: 23px;
+  color: color-mix(in srgb, var(--text-tertiary) 24%, var(--surface-inset));
+}
+
+.trenchMark > svg,
+.trenchFill > svg {
+  width: 23px;
+  height: 23px;
+  display: block;
+  fill: currentColor;
+  stroke: none;
+}
+
+.trenchFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  color: var(--trench-signal);
+}
+
+.trenchFill > svg { max-width: none; }
+
+.trenchRatingCompact {
+  gap: 2px;
+  padding-right: 0;
+  padding-bottom: 4px;
+  padding-left: 0;
+}
+
+.trenchRatingCompact .trenchTrack {
+  right: 7px;
+  bottom: 0;
+  left: 7px;
+  height: 1px;
+}
+
+.trenchRatingCompact .trenchMark,
+.trenchRatingCompact .trenchMark > svg,
+.trenchRatingCompact .trenchFill > svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trenchTrack > i { transition: none; }
+}

@@ -1,0 +1,65 @@
+.button {
+  min-width: 0;
+  min-height: var(--copy-height, 36px);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--copy-gap, 7px);
+  overflow: hidden;
+  width: fit-content;
+  padding: var(--copy-padding, 0 11px 0 6px);
+  border: 1px solid var(--copy-border, color-mix(in srgb, var(--entity-mint) 42%, var(--border)));
+  border-radius: var(--copy-radius, var(--radius-status, 999px));
+  color: var(--copy-color, color-mix(in srgb, var(--entity-mint) 82%, var(--text)));
+  background: var(--copy-background, color-mix(in srgb, var(--entity-mint) 7%, var(--surface-cell, var(--telemetry))));
+  font: var(--copy-font, 650 9px/1 var(--font-mono));
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.button > [data-copy-mark] {
+  width: var(--copy-mark-size, 24px);
+  height: var(--copy-mark-size, 24px);
+  flex: 0 0 var(--copy-mark-size, 24px);
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--entity-mint) 46%, var(--line-strong));
+  border-radius: 50%;
+  color: var(--text-secondary);
+  background: var(--workspace);
+}
+
+.button > [data-copy-label] {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.button > small {
+  flex: 0 0 auto;
+  color: var(--text-tertiary);
+  font: 700 7px/1 var(--font-mono);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.button:hover {
+  border-color: color-mix(in srgb, var(--entity-mint) 68%, var(--line-strong));
+  color: var(--text);
+  background: color-mix(in srgb, var(--entity-mint) 12%, var(--surface-cell, var(--telemetry)));
+}
+
+.button:hover > [data-copy-mark] {
+  border-color: var(--text);
+  color: var(--workspace);
+  background: var(--text);
+}
+
+.button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--text) 62%, transparent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Ethereum">
+  <g fill="#627EEA">
+    <path d="M64 8v39.6l33.5 15Z" fill-opacity=".6"/>
+    <path d="M64 8 30.5 62.6l33.5-15Z"/>
+    <path d="M64 88.3V120l33.5-46.9Z" fill-opacity=".6"/>
+    <path d="M64 120V88.3L30.5 73.1Z"/>
+    <path d="M64 82.1l33.5-19.5L64 47.6Z" fill-opacity=".2"/>
+    <path d="M30.5 62.6 64 82.1V47.6Z" fill-opacity=".6"/>
+  </g>
+</svg>

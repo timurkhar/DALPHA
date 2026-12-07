@@ -1,0 +1,100 @@
+/* Every property here is fought over by the caller's class, which lands on the
+   SAME element at the same specificity — and each route chunk re-declares this
+   rule, so a soft navigation could flip the winner. Surfaces therefore vary
+   this strip only through custom properties, which only they ever declare. */
+.tabs {
+  display: flex;
+  justify-content: var(--surface-tabs-justify, center);
+  min-width: 0;
+  padding: var(--surface-tabs-block, 18px) var(--surface-tabs-inline, 8px);
+}
+
+.menu {
+  display: inline-grid;
+  grid-auto-columns: var(--surface-tabs-columns, minmax(160px, 1fr));
+  grid-auto-flow: column;
+  gap: 3px;
+  width: var(--surface-tabs-width, auto);
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface-inset);
+}
+
+.menu :is(a, button) {
+  appearance: none;
+  min-width: 0;
+  min-height: 38px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--surface-tabs-gap, 10px);
+  padding: 7px var(--surface-tabs-pad, 11px);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--text-tertiary);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.menu :is(a, button):hover {
+  color: var(--text);
+  background: var(--surface-cell);
+}
+
+.menu :is(a, button):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent-soft) 58%, transparent);
+  outline-offset: 1px;
+}
+
+.menu :is(a, button)[aria-pressed="true"],
+.menu a.active {
+  border-color: color-mix(in srgb, var(--accent-soft) 46%, var(--line-strong));
+  color: var(--text);
+  background: var(--surface-cell);
+}
+
+.menu :is(a, button)[aria-pressed="true"] > svg,
+.menu a.active > svg {
+  color: var(--accent-soft);
+}
+
+.menu :is(a, button) > span {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.menu strong {
+  overflow: hidden;
+  color: inherit;
+  font: 700 10.5px/1 var(--font-mono);
+  text-overflow: ellipsis;
+  white-space: var(--surface-tabs-label-space, nowrap);
+}
+
+.menu small {
+  display: var(--surface-tabs-note-display, block);
+  max-width: var(--surface-tabs-note-max, none);
+  overflow: hidden;
+  color: var(--text-tertiary);
+  font: 500 8px/1.1 var(--font-mono);
+  text-overflow: ellipsis;
+  text-wrap: var(--surface-tabs-note-wrap, wrap);
+  white-space: var(--surface-tabs-note-space, nowrap);
+}
+
+@media (max-width: 520px) {
+  .tabs { --surface-tabs-inline: 0px; }
+  .menu { width: var(--surface-tabs-width, 100%); grid-auto-columns: minmax(0, 1fr); }
+  .menu :is(a, button) { min-height: 44px; padding-inline: 9px; }
+  .menu small { max-width: none; font-size: 7px; white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu :is(a, button) { transition: none; }
+}

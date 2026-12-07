@@ -1,0 +1,63 @@
+/* Participant profile primitives shared by /me and its design-system lab
+   (app/design-system/participant-profile). Moved from the lab unchanged. */
+
+.plainCopy { max-width: 480px; margin: 0; color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
+
+/* One control geometry for the participant page (/me and its lab): every
+   button, select and input shares one 34px row height, the topbar
+   icon-control height, with 12px inline padding; touch widths lift them to
+   44px like the shared .action rule. Buttons are the product pill
+   (--radius-status, the shared ActionButton and header Sign in shape); text
+   inputs and selects keep the rectangular --radius-control. The
+   payout-address and Add post field modules repeat the same values.
+   `button.control` outranks the shared .action height and padding whatever
+   order the two modules load in, and keeps its pill radius. */
+button.control { min-height: 34px; padding: 0 12px; }
+
+.signInPrompt { display: grid; gap: 14px; }
+.signInNotes { display: grid; gap: 6px; }
+.legalNote { max-width: 480px; margin: 0; color: var(--text-tertiary); font: 500 10px/1.5 var(--font-mono); }
+.legalNote a { color: var(--text-secondary); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 2px; }
+.legalNote a:hover { color: var(--text); }
+
+.primaryAction {
+  display: inline-flex;
+  width: max-content;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-status);
+  background: var(--surface-raised);
+  color: var(--text);
+  font: 650 11px/1 var(--font-mono);
+  cursor: pointer;
+}
+.primaryAction:hover { border-color: var(--text-tertiary); background: var(--panel-2); }
+.primaryAction:focus-visible { outline: 1px solid var(--text); outline-offset: 2px; }
+.primaryAction:disabled { opacity: .6; cursor: progress; }
+
+.identityHeader { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+
+.addressBlock { display: grid; gap: 8px; }
+.addressLabel { color: var(--text-tertiary); font: 650 9px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
+.addressValue { display: block; overflow-wrap: anywhere; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface-inset); color: var(--text-secondary); font: 500 11px/1.4 var(--font-mono); }
+.addressNote { margin: 0; color: var(--text-tertiary); font: 500 10px/1.4 var(--font-mono); }
+
+.rewardSections { display: grid; gap: 16px; }
+.rewardSection { display: grid; gap: 10px; }
+.rewardSection > header span { color: var(--text-tertiary); font: 650 9px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
+.rewardCardList { display: grid; gap: 10px; }
+.rewardEmpty { margin: 0; color: var(--text-tertiary); font-size: 11px; }
+.epochGroup { display: grid; gap: 8px; }
+.epochGroup + .epochGroup { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+.epochDivider span { color: var(--text-tertiary); font: 650 9px/1 var(--font-mono); text-transform: uppercase; }
+
+@media (max-width: 820px) {
+  button.control, .primaryAction { min-height: 44px; }
+}
+
+@media (max-width: 620px) {
+  .identityHeader { flex-direction: column; align-items: flex-start; }
+}

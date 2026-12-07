@@ -1,0 +1,52 @@
+.page {
+  width: min(1600px, 100%);
+  min-height: min(560px, calc(100vh - 132px));
+  display: grid;
+  align-content: start;
+  margin-inline: auto;
+}
+
+.eye {
+  min-height: clamp(210px, 28vh, 300px);
+}
+
+.copy {
+  display: grid;
+  max-width: 540px;
+  gap: 8px;
+}
+
+.copy span,
+.copy strong {
+  text-transform: uppercase;
+}
+
+.copy span {
+  color: var(--accent-soft);
+  font: 700 9px/1.2 var(--font-mono);
+  letter-spacing: .12em;
+}
+
+.copy strong {
+  color: var(--text);
+  font: 600 clamp(20px, 2.6vw, 34px)/1.05 var(--font-display);
+  letter-spacing: -.025em;
+}
+
+.copy p {
+  max-width: 470px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 720px) {
+  .page {
+    min-height: 420px;
+  }
+
+  .copy {
+    padding-right: 24px;
+  }
+}

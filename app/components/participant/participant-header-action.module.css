@@ -1,0 +1,95 @@
+/* Topbar participant control. Same inset capsule material as the
+   notification, theme and channel controls beside it (dalpha-theme.css);
+   it only widens to carry a short label. */
+
+.action {
+  height: 34px;
+  min-height: 34px;
+  /* Never squeezed by the topbar: the width always fits the label. */
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 2px;
+  padding: 0 12px 0 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  /* Rests below --text so hover has somewhere to brighten to. */
+  color: var(--text-secondary);
+  background: var(--surface-inset);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent);
+  transform: translateY(0);
+  font: 600 10px/1 var(--font-mono);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 120ms ease, border-color 120ms ease, background 120ms ease, transform 120ms ease;
+}
+
+/* Same hover and focus treatment as the notification, theme and channel
+   controls: text to --text and a lighter edge, no accent hue and no glow. The
+   signed-in control is a link, so its selectors outrank the global
+   `.caseui-ui a:hover` text colour. */
+.action:hover,
+.action:focus-visible,
+.action.identity:hover,
+.action.identity:focus-visible {
+  color: var(--text);
+  border-color: var(--text-tertiary);
+}
+
+.action:active {
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .3);
+  transform: translateY(1px);
+}
+
+.action:disabled { cursor: progress; opacity: .7; }
+
+/* The X glyph sits bare inside the capsule, as in the channel links. */
+.action [data-provider="x"] {
+  min-width: 0;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  /* Follows the capsule's colour frame for frame; the shared mark's own 160ms
+     transition would restart on every frame and trail the edge. */
+  transition: none;
+}
+
+.action [data-provider="x"] svg { width: 13px; height: 13px; }
+
+.identity { padding-left: 3px; }
+
+.avatar { width: 26px; height: 26px; border-radius: 50%; }
+
+/* The label clips only horizontally (long handles end in an ellipsis). Its own
+   line box is taller than the 10px font so overflow never cuts descenders
+   (the "g" of "Sign in", "@" or "j/p/y" in a handle). An X handle is at most
+   15 characters, so "@" plus the handle fits 17ch of the mono face with room
+   for rounding. */
+.label { max-width: 17ch; overflow: hidden; padding-block: 1px; line-height: 1.4; text-overflow: ellipsis; }
+
+@media (prefers-reduced-motion: reduce) {
+  .action { transition: none; }
+}
+
+/* Narrow shell: an icon-sized control, like the notification and theme buttons. */
+@media (max-width: 780px) {
+  .action {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    flex: 0 0 44px;
+    justify-content: center;
+    margin-left: 0;
+    padding: 0;
+  }
+
+  .avatar { width: 34px; height: 34px; }
+
+  .label { display: none; }
+}

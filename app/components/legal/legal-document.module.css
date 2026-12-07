@@ -1,0 +1,20 @@
+/* Legal pages: the product-width page shell with one centred, bounded reading
+   column. Typography is the documentation article's (docs-article-header,
+   docs-prose in dalpha-theme.css); nothing here adds material or colour. */
+
+.page {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 26px var(--shell-gutter) 72px;
+}
+
+.document {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+@media (max-width: 620px) {
+  .page { padding: 18px 12px 54px; }
+}

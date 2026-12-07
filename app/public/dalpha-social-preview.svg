@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <title>DALPHA</title>
+  <rect width="1200" height="630" fill="#18191b"/>
+  <path d="M100 210h100c63 0 105 40 105 105s-42 105-105 105H100V210Zm52 48v114h48c31 0 53-21 53-57s-22-57-53-57h-48Z" fill="#efeff0"/>
+  <text x="360" y="350" fill="#efeff0" font-family="system-ui,sans-serif" font-size="118" font-weight="750">DALPHA</text>
+  <text x="365" y="418" fill="#62d9c6" font-family="system-ui,sans-serif" font-size="35">Evidence-driven market research</text>
+</svg>

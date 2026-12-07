@@ -1,0 +1,281 @@
+.stage {
+  --loading-eye-ink: color-mix(in srgb, var(--text-primary, #f1f1ec) 82%, transparent);
+  --loading-eye-line: color-mix(in srgb, var(--text-tertiary, #7a7b7b) 34%, transparent);
+  position: relative;
+  min-height: 162px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--line, #2c2c30);
+  border-radius: var(--radius-section, 8px);
+  background: var(--surface-section, #1c1c1f);
+}
+
+.stage::before {
+  position: absolute;
+  z-index: -1;
+  inset: 10px;
+  content: "";
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--line, #2c2c30) 42%, transparent);
+}
+
+.field {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--loading-eye-ink);
+  pointer-events: none;
+}
+
+.contours {
+  opacity: 0.58;
+  stroke: var(--loading-eye-line);
+  stroke-width: 0.8;
+  animation: contour-breathe 6.8s ease-in-out infinite alternate;
+  transform-origin: 68% 48%;
+}
+
+.flowContours {
+  opacity: 0.86;
+  stroke: var(--loading-eye-ink);
+  stroke-linecap: round;
+  stroke-width: 1.05;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.flowContoursLeft {
+  animation: intake-left 1.8s ease-in-out infinite;
+}
+
+.flowContoursRight {
+  animation: intake-right 1.8s ease-in-out infinite;
+}
+
+.flowContours path {
+  stroke-dasharray: 0.055 0.945;
+  animation: contour-flow 2.7s linear infinite;
+}
+
+.flowContours path:nth-child(2) { animation-delay: -0.24s; }
+.flowContours path:nth-child(3) { animation-delay: -0.48s; }
+.flowContours path:nth-child(4) { animation-delay: -0.72s; }
+.flowContours path:nth-child(5) { animation-delay: -0.96s; }
+.flowContours path:nth-child(6) { animation-delay: -1.2s; }
+
+.eye {
+  filter: drop-shadow(0 10px 20px color-mix(in srgb, var(--surface-inset, #101013) 44%, transparent));
+  animation: eye-drift 4.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.eyeShell {
+  fill: color-mix(in srgb, var(--surface-raised, #242427) 90%, var(--text-primary, #f1f1ec) 10%);
+  stroke: var(--loading-eye-ink);
+  stroke-width: 1.6;
+  animation: shell-focus 2.8s ease-in-out infinite;
+}
+
+.iris {
+  stroke: var(--loading-eye-ink);
+  stroke-width: 1.35;
+  animation: iris-breathe 2.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.iris circle,
+.iris g {
+  stroke-linecap: round;
+}
+
+.orbitOuter,
+.orbitMiddle,
+.orbitInner {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.orbitOuter {
+  animation: orbit-clockwise 2.25s linear infinite;
+}
+
+.orbitMiddle {
+  animation: orbit-counter-clockwise 1.65s linear infinite;
+}
+
+.orbitInner {
+  animation: orbit-clockwise 1.1s linear infinite;
+}
+
+.ringOuter {
+  stroke-dasharray: 73 14 24 59;
+}
+
+.ringMiddle {
+  stroke-dasharray: 41 9 13 50;
+}
+
+.ringInner {
+  stroke-dasharray: 19 7 5 32;
+}
+
+.orbitMarker {
+  fill: var(--loading-eye-ink);
+  stroke: none;
+}
+
+.pupil {
+  fill: var(--loading-eye-ink);
+  stroke: none;
+  animation: pupil-focus 1.45s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  min-height: inherit;
+  display: grid;
+  align-content: center;
+  width: min(61%, 690px);
+  padding: clamp(22px, 3vw, 40px);
+}
+
+.caption {
+  position: absolute;
+  z-index: 1;
+  right: clamp(14px, 2vw, 26px);
+  bottom: clamp(12px, 1.6vw, 20px);
+  max-width: min(38%, 310px);
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  text-align: right;
+  pointer-events: none;
+}
+
+.caption span,
+.caption small {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  text-transform: uppercase;
+}
+
+.caption span {
+  color: var(--text-secondary, #bdbdb5);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+}
+
+.caption small {
+  color: var(--text-tertiary, #7a7b7b);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes contour-flow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -1; }
+}
+
+@keyframes intake-left {
+  0%,
+  100% { transform: translateX(-8px); opacity: 0.32; }
+  52% { transform: translateX(8px); opacity: 1; }
+}
+
+@keyframes intake-right {
+  0%,
+  100% { transform: translateX(8px); opacity: 0.32; }
+  52% { transform: translateX(-8px); opacity: 1; }
+}
+
+@keyframes iris-breathe {
+  0%,
+  100% { transform: scale(0.93); opacity: 0.72; }
+  48% { transform: scale(1.045); opacity: 1; }
+}
+
+@keyframes orbit-clockwise {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-counter-clockwise {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes pupil-focus {
+  0%,
+  100% { transform: scale(0.72); opacity: 0.66; }
+  50% { transform: scale(1.35); opacity: 1; }
+}
+
+@keyframes shell-focus {
+  0%,
+  100% { opacity: 0.76; }
+  50% { opacity: 1; }
+}
+
+@keyframes eye-drift {
+  0%,
+  100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -2px, 0); }
+}
+
+@keyframes contour-breathe {
+  from { transform: scale(0.985) translateX(-2px); opacity: 0.54; }
+  to { transform: scale(1.025) translateX(3px); opacity: 0.9; }
+}
+
+@media (max-width: 720px) {
+  .stage { min-height: 190px; }
+  .field { opacity: 0.72; }
+  .content { width: 100%; padding: 24px; padding-bottom: 54px; }
+  .caption { left: 24px; right: 24px; max-width: none; justify-items: start; text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Loading is operational telemetry. Keep the status legible under the
+     global reduced-motion clamp, but remove drifting, scaling and fast motion. */
+  .contours,
+  .flowContours,
+  .eye,
+  .eyeShell,
+  .iris,
+  .pupil {
+    animation: none !important;
+  }
+
+  .stage .flowContours path {
+    animation: contour-flow 5.4s linear infinite !important;
+  }
+
+  .stage .orbitOuter {
+    animation: orbit-clockwise 5.8s linear infinite !important;
+  }
+
+  .stage .orbitMiddle {
+    animation: orbit-counter-clockwise 4.6s linear infinite !important;
+  }
+
+  .stage .orbitInner {
+    animation: orbit-clockwise 3.8s linear infinite !important;
+  }
+}
