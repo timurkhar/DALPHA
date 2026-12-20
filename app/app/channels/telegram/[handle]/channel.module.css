@@ -1,0 +1,100 @@
+.page {
+  display: grid;
+  gap: 14px;
+  padding-top: 22px;
+}
+
+.backLink { width: fit-content; }
+
+.workspace {
+  display: grid;
+  gap: 14px;
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-section, 8px);
+  background: var(--material-cognitive-field-soft), var(--workspace);
+}
+
+.hero, .metrics, .timeline, .empty {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-section, 8px);
+  background: var(--material-cognitive-field), var(--surface-section, var(--panel));
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  padding: 24px;
+}
+
+.avatar {
+  flex: 0 0 auto;
+  width: 78px;
+  height: 78px;
+  border: 1px solid var(--line-strong);
+}
+
+.heroText { min-width: 0; }
+.eyebrow, .sectionHead span, .metrics small {
+  color: var(--text-tertiary);
+  font: 650 9px/1.2 var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  margin: 7px 0 6px;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.06;
+  letter-spacing: -.04em;
+}
+.hero p, .empty p { margin: 0; color: var(--text-secondary); }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; }
+.links > a:not(:first-child) { color: var(--entity-account); font: 600 11px/1.2 var(--font-mono); }
+
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.metrics > div { display: grid; gap: 8px; min-width: 0; padding: 14px 16px; }
+.metrics > div + div { border-left: 1px solid var(--border); }
+.metrics strong { color: var(--text); font: 650 16px/1.2 var(--font-mono); }
+
+.timeline { display: grid; gap: 12px; padding: 14px; }
+.sectionHead { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding: 4px 4px 10px; }
+.sectionHead h2 { margin: 5px 0 0; font-size: 19px; line-height: 1.2; }
+.sectionHead > small { color: var(--text-tertiary); }
+.post { display: grid; gap: 6px; min-width: 0; }
+.calls { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 4px 8px; }
+.calls a { display: grid; gap: 4px; min-width: 0; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-control, 6px); background: var(--surface-section, var(--panel)); color: var(--text); text-decoration: none; }
+.calls a:hover { border-color: var(--line-strong); }
+.calls span { font-weight: 650; }
+.calls small { color: var(--text-tertiary); font: 500 10px/1.2 var(--font-mono); }
+.empty { padding: 24px; }
+.empty strong { display: block; margin-bottom: 7px; }
+.pagination { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 12px 12px; font: 600 11px/1.2 var(--font-mono); }
+
+@media (max-width: 760px) {
+  .page { gap: 12px; padding-top: 12px; }
+  .workspace { gap: 10px; padding: 0; border: 0; background: transparent; }
+  .hero { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 9px 10px; padding: 12px; }
+  .avatar { grid-column: 1; grid-row: 1; width: 44px; height: 44px; }
+  .heroText { display: contents; }
+  .hero h1 { grid-column: 2; grid-row: 1; margin: 0; font-size: clamp(20px, 5vw, 26px); }
+  .eyebrow { grid-column: 1 / -1; order: 1; }
+  .hero p { grid-column: 1 / -1; order: 2; font-size: 13px; line-height: 1.55; }
+  .links { grid-column: 1 / -1; order: 3; gap: 8px 12px; margin-top: 2px; }
+  .links > a:first-child { min-height: 28px; padding: 0 8px 0 5px; }
+  .links > a:first-child > span[aria-hidden="true"] { min-width: 16px; height: 16px; padding-inline: 2px; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metrics > div { gap: 6px; padding: 11px 13px; }
+  .metrics > div:last-child strong { overflow-wrap: anywhere; font-size: 11px; }
+  .metrics > div:nth-child(3) { border-left: 0; border-top: 1px solid var(--border); }
+  .metrics > div:nth-child(4) { border-top: 1px solid var(--border); }
+  .timeline { gap: 11px; padding: 0; border: 0; background: transparent; }
+  .sectionHead { display: grid; gap: 12px; }
+  .sectionHead h2 { font-size: 15px; overflow-wrap: anywhere; }
+  .calls a { gap: 3px; padding: 7px 9px; }
+  .calls span { font-size: 12px; }
+  .calls small { font-size: 9px; }
+}

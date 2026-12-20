@@ -1,0 +1,39 @@
+.proceduralMark {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.15;
+}
+
+.markFrame { opacity: .2; }
+.markGuide { opacity: .34; }
+.markTrace { opacity: .94; }
+.markEcho { opacity: .24; stroke-dasharray: 2 3; }
+.markBreak { opacity: .9; stroke-width: 2.6; }
+.markRing { fill: var(--surface-section); stroke-width: 1.2; }
+.markNodeSoft { fill: currentColor; stroke: none; opacity: .42; }
+.markNode { fill: currentColor; stroke: none; }
+
+.proceduralMark[data-live="true"] .markTrace,
+.proceduralMark[data-live="true"] .markGuide {
+  stroke-dasharray: 3 3;
+  animation: procedural-mark-trace 2.8s linear infinite;
+}
+
+.proceduralMark[data-live="true"] .markNode {
+  animation: procedural-mark-node 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes procedural-mark-trace { to { stroke-dashoffset: -12; } }
+@keyframes procedural-mark-node { 50% { opacity: .46; transform: scale(.72); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .proceduralMark * { animation: none !important; }
+}

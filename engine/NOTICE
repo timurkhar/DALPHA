@@ -1,0 +1,13 @@
+WALPHA Cognitive
+
+This distribution contains research-engine source from WALPHA Agent Analysis,
+exported from revision 392653f01fce367c45eba0106dfe3482cffc1bc7.
+The private repository's Git history, operational configuration and source data
+are not part of this distribution. See SOURCE_SNAPSHOT.json for file provenance
+and PACKAGING_OVERLAYS.json for modifications to exported source.
+
+Bundled WALPHA editorial illustrations come from that same revision.
+See docs/assets/README.md for their original filenames and file identities.
+
+Licensed under the Apache License, Version 2.0. Provider data and separately
+installed dependencies retain their own terms and licenses.

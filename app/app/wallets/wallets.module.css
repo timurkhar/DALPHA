@@ -1,0 +1,939 @@
+.searchSection {
+  margin-top: 10px;
+  border-radius: var(--radius-section);
+}
+
+.searchSection form {
+  border-radius: var(--radius-inset);
+  overflow: hidden;
+}
+
+.dossierPage {
+  width: min(100%, 1180px);
+  display: grid;
+  gap: 14px;
+  padding-inline: clamp(24px, 3vw, 54px);
+}
+
+.dossierBack { width: fit-content; }
+.dossierPage > :global(.state-strip),
+.dossierPage :global(.agent-output-section) { margin: 0; }
+
+.dossierHero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-section);
+  background: var(--surface-section);
+}
+
+.dossierIdentity {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.dossierAvatar {
+  width: 72px;
+  height: 72px;
+  flex: 0 0 auto;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-cell);
+}
+
+.dossierCopy {
+  min-width: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.dossierBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dossierCopy h1 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: clamp(30px, 4vw, 54px);
+  font-weight: 680;
+  letter-spacing: -.045em;
+  line-height: .98;
+}
+
+.dossierCopy > p {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--text-tertiary);
+}
+
+.dossierCopy > p span {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dossierCopy code {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.linkedAccount {
+  width: fit-content;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  color: var(--entity-account);
+}
+
+.linkedAccount span { font-size: 13px; font-weight: 650; }
+.linkedAccount small { color: var(--text-tertiary); font: 550 9px/1 var(--font-mono); }
+.linkedAccount:hover,
+.linkedAccount:focus-visible { color: var(--text); outline: none; }
+
+.walletCopy {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  background: var(--surface-cell);
+  font: 600 10px/1 var(--font-mono);
+  cursor: pointer;
+}
+.walletCopy small { color: var(--text-tertiary); font-size: 8px; text-transform: uppercase; }
+.walletCopy:hover,
+.walletCopy:focus-visible { border-color: var(--line-strong); color: var(--text); outline: none; }
+
+.snapshotLine {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-cell);
+  background: var(--surface-inset);
+}
+
+.snapshotLine > div { display: flex; align-items: center; gap: 9px; }
+.snapshotLine i { width: 7px; height: 7px; border-radius: 999px; background: var(--text-tertiary); }
+.snapshotLine i[data-tone="measured"] { background: var(--green); }
+.snapshotLine strong,
+.snapshotLine span,
+.snapshotLine small { font-family: var(--font-mono); font-size: 9px; }
+.snapshotLine strong { color: var(--text-secondary); text-transform: uppercase; letter-spacing: .06em; }
+.snapshotLine span,
+.snapshotLine small { color: var(--text-tertiary); }
+
+.performanceRail {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-section);
+  background: var(--border);
+}
+
+.performanceRail > div {
+  min-height: 116px;
+  display: grid;
+  align-content: space-between;
+  gap: 8px;
+  padding: 15px;
+  background: var(--surface-section);
+}
+
+.performanceRail span,
+.performanceRail small {
+  color: var(--text-tertiary);
+  font: 600 9px/1.2 var(--font-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.performanceRail strong {
+  color: var(--text-secondary);
+  font: 700 clamp(19px, 2vw, 28px)/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.performanceRail > div[data-tone="positive"] strong { color: var(--green); }
+.performanceRail > div[data-tone="warning"] strong { color: var(--amber); }
+.performanceRail > div[data-tone="negative"] strong { color: var(--red); }
+.performanceRail > div[data-tone="positive"] { background: color-mix(in srgb, var(--green) 5%, var(--surface-section)); }
+.performanceRail > div[data-tone="negative"] { background: color-mix(in srgb, var(--red) 5%, var(--surface-section)); }
+.performanceRail > div[data-priority="true"] {
+  border-left: 2px solid var(--accent);
+  background: var(--surface-highlight);
+}
+
+.performanceRail > div[data-priority="true"] strong {
+  font-size: clamp(26px, 2.6vw, 36px);
+}
+
+.dossierSection {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-section);
+  background: var(--surface-section);
+}
+
+.dossierSection > header { padding: 16px 18px; border-bottom: 1px solid var(--border); }
+.dossierSection h2 { margin: 0; color: var(--text); font-size: 15px; font-weight: 650; }
+.dossierSection p { margin: 5px 0 0; color: var(--text-tertiary); font-size: 11px; }
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+}
+
+.detailGrid > div {
+  min-height: 82px;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 14px 18px;
+  background: var(--surface-cell);
+}
+
+.detailGrid span {
+  color: var(--text-tertiary);
+  font: 600 9px/1 var(--font-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.detailGrid strong {
+  overflow: hidden;
+  color: var(--text-secondary);
+  font: 650 13px/1.25 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+}
+
+.resultsSection {
+  margin-top: 4px;
+  border-radius: var(--radius-section);
+}
+
+.resultsHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.resultsHeader > div:first-child {
+  min-width: 0;
+}
+
+.directorySummary {
+  flex: none;
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+  padding-bottom: 2px;
+}
+
+.directorySummary span,
+.directoryHead,
+.scoreCell small,
+.pnlCell small,
+.winrateCell small,
+.accountCell small {
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.directorySummary strong {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.directory {
+  margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-section);
+  background: var(--surface-section);
+}
+
+.directoryHead,
+.directoryRow {
+  display: grid;
+  grid-template-columns: minmax(390px, 1.55fr) minmax(190px, .76fr) minmax(112px, .44fr) minmax(128px, .5fr) minmax(118px, .46fr) 44px;
+  align-items: center;
+  gap: 0;
+}
+
+.directoryHead {
+  min-height: 38px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-inset);
+}
+
+.directoryHead span {
+  padding-inline: 12px;
+}
+
+.directoryHead span:first-child {
+  padding-left: 0;
+}
+
+.directoryHead span:nth-child(n + 2):nth-child(-n + 5) {
+  border-left: 1px solid var(--border);
+}
+
+.directoryHead span:nth-child(n + 2):nth-child(-n + 5) {
+  text-align: center;
+}
+
+.directoryRow {
+  position: relative;
+  min-height: 80px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-section);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.walletSurfaceLink,
+.compactAddress,
+.compactLabels { display: none; }
+.desktopLabels { display: contents; }
+
+.directoryRow:hover,
+.directoryRow:focus-within {
+  background: var(--hover);
+}
+
+.identityCell {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding-right: 12px;
+}
+
+.rank {
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .06em;
+}
+
+.identityCopy {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.identityTitle {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.identityTitle strong,
+.identityTitle small,
+.accountCell a,
+.accountCell small,
+.accountCell em {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.identityTitle strong {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.identityTitle small {
+  color: var(--entity-account);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.addressLine {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.addressLine code {
+  min-width: 0;
+  color: var(--text-tertiary);
+  font: 550 10px/1.35 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.addressLine[data-primary="true"] code {
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.copyWallet {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-tertiary);
+  background: transparent;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.copyWallet:hover,
+.copyWallet:focus-visible {
+  border-color: var(--line-strong);
+  color: var(--text);
+  background: var(--surface-highlight);
+  outline: none;
+}
+
+.badges {
+  min-height: 18px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.evidenceLabel {
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.scoreCell,
+.pnlCell,
+.winrateCell {
+  min-width: 0;
+  min-height: 54px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  padding: 0 12px;
+  border-left: 1px solid var(--border);
+  text-align: center;
+}
+
+.scoreCell small,
+.pnlCell small,
+.winrateCell small {
+  display: none;
+}
+
+.scoreCell strong,
+.pnlCell strong,
+.winrateCell strong {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.scoreCell strong {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  font-size: 23px;
+}
+
+.scoreCell strong em {
+  color: var(--text-tertiary);
+  font-size: 8px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.scoreCell span,
+.pnlCell span,
+.winrateCell span,
+.accountCell em {
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 8px;
+}
+
+.scoreCell[data-tone="positive"] strong,
+.pnlCell[data-tone="positive"] strong,
+.winrateCell[data-tone="positive"] strong {
+  color: var(--green);
+}
+
+.scoreCell[data-tone="warning"] strong,
+.winrateCell[data-tone="warning"] strong {
+  color: var(--amber);
+}
+
+.scoreCell[data-tone="negative"] strong,
+.pnlCell[data-tone="negative"] strong,
+.winrateCell[data-tone="negative"] strong {
+  color: var(--red);
+}
+
+.scoreCell[data-tone="neutral"] strong,
+.pnlCell[data-tone="neutral"] strong,
+.winrateCell[data-tone="neutral"] strong {
+  color: var(--text-secondary);
+}
+
+.accountCell {
+  min-width: 0;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 12px;
+  border-left: 1px solid var(--border);
+}
+
+.accountAvatar {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  background: var(--surface-cell);
+}
+
+.accountCell > span {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.accountCell a,
+.accountCell strong {
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.accountCell a:hover,
+.accountCell a:focus-visible {
+  color: var(--entity-account);
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.accountCell small {
+  color: var(--entity-account);
+  font: 600 9px/1.2 var(--font-mono);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.accountCell em {
+  color: var(--text-tertiary);
+  font: 500 8px/1.2 var(--font-mono);
+  font-style: normal;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+.unlinkedAccount strong {
+  color: var(--text-tertiary);
+}
+
+.unlinkedAccount {
+  text-align: center;
+}
+
+.accountCell .walletSources {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.accountCell .walletSources a {
+  min-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-status, 999px);
+  color: var(--text-tertiary);
+  background: var(--surface-cell);
+  font: 600 8px/1 var(--font-mono);
+  text-decoration: none;
+}
+
+.openWallet {
+  min-width: 40px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-status);
+  color: var(--text-secondary);
+  background: var(--surface-cell);
+  font: 600 9px/1 var(--font-mono);
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.openWallet:hover,
+.openWallet:focus-visible {
+  border-color: var(--text-tertiary);
+  color: var(--text);
+  background: var(--surface-highlight);
+  outline: none;
+}
+
+.paginationFooter {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 1px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-inset);
+}
+
+.paginationFooter > span,
+.paginationFooter strong {
+  color: var(--text-tertiary);
+  font: 650 9px/1.2 var(--font-mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.paginationFooter nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.paginationFooter button {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-status);
+  color: var(--text-secondary);
+  background: var(--surface-cell);
+  cursor: pointer;
+  font: 650 9px/1 var(--font-mono);
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.paginationFooter button:hover:not(:disabled),
+.paginationFooter button:focus-visible {
+  border-color: var(--text-tertiary);
+  color: var(--text);
+  background: var(--surface-highlight);
+  outline: none;
+}
+
+.paginationFooter button:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+
+@media (max-width: 980px) {
+  .performanceRail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dossierBack,
+  .linkedAccount,
+  .walletCopy { min-height: 44px; }
+
+  .directoryHead,
+  .directoryRow {
+    grid-template-columns: minmax(330px, 1.35fr) minmax(170px, .76fr) minmax(105px, .46fr) minmax(128px, .54fr) 44px;
+  }
+
+  .directoryHead > span:nth-child(5),
+  .winrateCell {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  :global(.caseui-ui) .resultsSection:global(.panel) {
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  :global(.caseui-ui) .resultsSection:global(.panel)::before { content: none; }
+  :global(.caseui-ui) .resultsHeader { padding-inline: 12px; }
+
+  .fullAddress,
+  .desktopLabels,
+  .openWallet { display: none; }
+  .compactAddress,
+  .compactLabels { display: inline; }
+  .walletSurfaceLink { position: absolute; display: block; z-index: 1; inset: 0; }
+  .walletSurfaceLink:focus-visible { outline: 1px solid var(--text-tertiary); outline-offset: -2px; }
+  .copyWallet,
+  .accountCell a { position: relative; z-index: 2; }
+  .directoryStats small { display: none; }
+  :global(.caseui-ui) .directoryStats article { min-height: 80px; padding: 12px; align-content: start; }
+  .dossierHero { align-items: flex-start; flex-direction: column; gap: 12px; padding: 14px; }
+  .dossierIdentity { width: 100%; align-items: flex-start; gap: 12px; }
+  .dossierAvatar { width: 44px; height: 44px; }
+  .dossierCopy { flex: 1; gap: 6px; }
+  .dossierCopy h1 { font-size: clamp(22px, 5vw, 32px); line-height: 1.08; }
+  .dossierBadges { gap: 4px; }
+  .dossierBadges > span { min-height: 20px; font-size: 7px; }
+  .dossierHero > nav { width: 100%; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); }
+  :global(.caseui-ui) .dossierHero > nav > a,
+  :global(.caseui-ui) .dossierHero > nav > .walletCopy {
+    min-height: 32px;
+    gap: 6px;
+    padding: 0 10px 0 6px;
+    border-radius: var(--radius-status);
+    font-size: 9px;
+  }
+  .dossierHero > nav > a > [data-provider],
+  .walletCopy > [data-copy-mark] { min-width: 20px; width: 20px; height: 20px; flex-basis: 20px; padding: 0; }
+  .walletCopy { --copy-mark-size: 20px; }
+  .walletCopy small { font-size: 7px; }
+  .snapshotLine { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .snapshotLine > div { flex-wrap: wrap; gap: 6px; }
+  .snapshotLine > small:empty { display: none; }
+  .performanceRail,
+  .detailGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :global(.caseui-ui) .dossierBack { min-height: 24px; }
+  .linkedAccount { min-height: 28px; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+  .dossierCopy code { max-width: 100%; font-size: 10px; white-space: nowrap; }
+  .linkedAccount small,
+  .snapshotLine strong,
+  .snapshotLine span,
+  .snapshotLine small,
+  .detailGrid span { font-size: 10px; }
+  .performanceRail span,
+  .performanceRail small { font-size: 9px; }
+  .performanceRail > div { min-height: 92px; padding: 12px; }
+  .dossierSection > header { padding: 14px; }
+  .detailGrid > div { min-width: 0; min-height: 74px; padding: 12px; }
+  .detailGrid strong { font-size: 12px; overflow-wrap: anywhere; }
+
+  .directory {
+    display: grid;
+    gap: 10px;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+
+  .directoryRow {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-cell);
+    background: var(--surface-cell);
+  }
+
+  .copyWallet {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+    border: 0;
+    background: transparent;
+  }
+
+  .copyWallet::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-status);
+    background: var(--surface-inset);
+  }
+
+  .copyWallet > svg { position: relative; }
+  .copyWallet:hover,
+  .copyWallet:focus-visible { background: transparent; }
+  .copyWallet:hover::before,
+  .copyWallet:focus-visible::before { border-color: var(--text-tertiary); background: var(--panel-2); }
+
+  .resultsHeader {
+    align-items: flex-start;
+  }
+
+  .directorySummary {
+    display: none;
+  }
+
+  .directoryHead {
+    display: none;
+  }
+
+  .directoryRow {
+    grid-template-columns: minmax(0, 1fr) minmax(140px, .7fr) 84px;
+    gap: 0;
+    min-height: 100px;
+    padding: 12px;
+  }
+
+  .scoreCell small {
+    display: block;
+  }
+
+  .pnlCell,
+  .winrateCell {
+    display: none;
+  }
+
+  .identityCell {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+}
+
+@media (max-width: 520px) {
+  .dossierPage { padding-inline: 14px; }
+  .dossierCopy > p { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .performanceRail { grid-template-columns: 1fr 1fr; }
+
+  .searchSection {
+    margin-top: 6px;
+  }
+
+  .directoryRow {
+    grid-template-columns: minmax(0, 1fr) 74px;
+    gap: 8px 0;
+  }
+
+  .scoreCell {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 58px;
+    padding: 0 8px;
+  }
+
+  .scoreCell strong { font-size: 20px; }
+
+  .scoreCell > span { display: none; }
+
+  .accountCell {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: 48px;
+    margin-left: 30px;
+    padding-top: 8px;
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    justify-content: flex-start;
+  }
+
+  .unlinkedAccount { text-align: left; }
+
+  .identityTitle {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pnlCell {
+    grid-column: 1 / -1;
+    min-height: 52px;
+    margin-left: 30px;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 2px 10px;
+  }
+
+  .winrateCell {
+    grid-column: 1 / -1;
+    min-height: 48px;
+    margin-left: 30px;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 2px 10px;
+  }
+
+  .winrateCell small,
+  .winrateCell span {
+    grid-column: 2;
+  }
+
+  .winrateCell strong {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .paginationFooter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pnlCell small,
+  .pnlCell span {
+    grid-column: 2;
+  }
+
+  .pnlCell strong {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .directoryRow,
+  .copyWallet,
+  .openWallet,
+  .paginationFooter button,
+  .linkedAccount {
+    transition: none;
+  }
+}

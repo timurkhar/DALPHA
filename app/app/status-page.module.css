@@ -1,0 +1,90 @@
+/* Shared shell for the boundary states — a route that is not public, and a
+   surface that failed. They use the same panel language as every other
+   "temporarily unavailable" state so a broken page still reads as the site. */
+.page { display: grid; align-content: start; gap: 14px; }
+
+.panel {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: clamp(26px, 4vw, 44px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-section, 8px);
+  background: var(--material-cognitive-field-soft), var(--surface-section, var(--panel));
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-tertiary);
+  font: 700 9px/1 var(--font-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.eyebrow svg { color: var(--amber); }
+
+.panel h1 { margin: 0; color: var(--text); font-size: clamp(26px, 3vw, 34px); line-height: 1.05; letter-spacing: -.04em; }
+.panel > p { max-width: 560px; margin: 0; color: var(--text-secondary); font-size: 12.5px; line-height: 1.6; }
+
+.reference {
+  max-width: 100%;
+  overflow: hidden;
+  margin-top: 2px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-cell, 6px);
+  color: var(--text-tertiary);
+  background: var(--surface-inset);
+  font: 550 9px/1.4 var(--font-mono);
+  text-overflow: ellipsis;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.actions a,
+.actions button {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-status, 999px);
+  color: var(--text-secondary);
+  background: var(--surface-raised);
+  font: 650 10px/1 var(--font-mono);
+  cursor: pointer;
+}
+.actions a:is(:hover, :focus-visible),
+.actions button:is(:hover, :focus-visible) {
+  border-color: var(--text-tertiary);
+  color: var(--text);
+  text-decoration: none;
+}
+.actions .primary { color: var(--text); background: var(--surface-highlight); }
+
+.surfaces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-section, 8px);
+  background: var(--border);
+  gap: 1px;
+}
+.surfaces a {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  min-height: 74px;
+  padding: 14px 16px;
+  background: var(--surface-cell, var(--telemetry));
+}
+.surfaces a:hover { background: var(--surface-highlight); text-decoration: none; }
+.surfaces strong { color: var(--text); font: 650 11.5px/1 var(--font-sans); }
+.surfaces span { color: var(--text-tertiary); font: 500 9px/1.3 var(--font-mono); }
+
+@media (max-width: 620px) {
+  .panel { padding: 22px 18px; }
+  .actions a, .actions button { width: 100%; justify-content: center; }
+}

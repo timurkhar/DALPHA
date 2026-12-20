@@ -1,0 +1,197 @@
+.rewardRail {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  grid-template-rows: auto 1fr auto;
+  padding: 18px;
+  color: var(--text);
+  background: var(--surface-cell);
+}
+
+.rewardLead p {
+  color: var(--text-tertiary);
+  font: 500 8px/1.45 var(--font-mono);
+}
+
+.rewardLead {
+  display: grid;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.rewardLead strong {
+  color: var(--text);
+  font: 700 9px/1.2 var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.rewardLead b {
+  color: var(--text);
+  font: 600 clamp(25px, 2.6vw, 34px)/1.1 var(--font-mono);
+  letter-spacing: -.04em;
+}
+.paidAmountLink { align-items: baseline; color: var(--green); display: inline-flex; font: 600 clamp(25px, 2.6vw, 34px)/1.1 var(--font-mono); gap: 10px; letter-spacing: -.04em; text-decoration: none; }
+.paidAmountLink small { color: var(--text-secondary); font: 650 10px/1.2 var(--font-mono); letter-spacing: 0; }
+.paidAmountLink:hover small { color: var(--green); }
+button.paidAmountLink { min-height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; text-align: left; }
+
+.rewardLead p {
+  min-height: 34px;
+  margin: 0;
+}
+
+.rewardRail[data-state="ready"] .rewardLead :is(strong, b) { color: var(--green); }
+.rewardRail[data-state="paid"] .rewardLead :is(strong, b) { color: var(--green); }
+.rewardRail[data-state="held"] .rewardLead strong { color: var(--amber); }
+.rewardRail[data-state="excluded"] .rewardLead strong { color: var(--text-tertiary); }
+.rewardRail[data-state="pending"] .rewardLead b { color: var(--green); }
+
+.progress {
+  align-self: center;
+  margin: 14px 2px 10px;
+}
+
+.progressLine {
+  position: relative;
+  height: 1px;
+  margin: 0 8px -6px;
+  background: var(--line-strong);
+}
+
+.progressLine i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--reward-progress);
+  background: var(--product-accent);
+}
+
+.rewardRail[data-state="ready"] .progressLine i,
+.rewardRail[data-state="paid"] .progressLine i { background: var(--green); }
+.rewardRail[data-state="held"] .progressLine i { background: var(--amber); }
+.rewardRail[data-state="excluded"] .progressLine i { background: var(--text-tertiary); }
+
+.progress ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progress li {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  color: var(--text-tertiary);
+  font: 600 7px/1 var(--font-mono);
+  text-transform: uppercase;
+}
+
+.progress li:first-child { justify-items: start; }
+.progress li:last-child { justify-items: end; }
+
+.progress li > i {
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface-cell);
+}
+
+.progress li[data-complete="true"] > i { border-color: var(--product-accent); }
+.progress li[data-active="true"] > i {
+  background: var(--product-accent);
+  animation: reward-status-pulse 1.8s ease-in-out infinite;
+}
+.rewardRail[data-state="ready"] .progress li[data-complete="true"] > i,
+.rewardRail[data-state="paid"] .progress li[data-complete="true"] > i { border-color: var(--green); }
+.rewardRail[data-state="ready"] .progress li[data-active="true"] > i,
+.rewardRail[data-state="paid"] .progress li[data-active="true"] > i { background: var(--green); }
+.rewardRail[data-state="held"] .progress li[data-active="true"] > i { border-color: var(--amber); background: var(--amber); }
+.rewardRail[data-state="excluded"] .progress li[data-active="true"] > i { border-color: var(--text-tertiary); background: var(--text-tertiary); }
+
+.rewardBreakdown { border-top: 1px solid var(--border); display: grid; gap: 6px; padding-top: 9px; }
+.rewardBreakdownRow { align-items: baseline; display: flex; gap: 10px; justify-content: space-between; }
+.rewardBreakdownRow > span { color: var(--text-tertiary); flex-shrink: 0; font: 600 9px/1.3 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
+.rewardValue { align-items: baseline; display: flex; flex-wrap: wrap; gap: 4px 8px; justify-content: flex-end; min-width: 0; }
+.paymentLinks { align-items: baseline; display: inline-flex; flex-wrap: wrap; gap: 4px 7px; justify-content: flex-end; }
+.paymentLinks :is(a, span) { color: var(--text-tertiary); font: 600 9px/1.3 var(--font-mono); white-space: nowrap; }
+.paymentLinks a { text-decoration: underline; text-underline-offset: 3px; }
+.paymentLinks a:hover, .paymentLinks a:focus-visible { color: var(--green); }
+.rewardBreakdown strong { color: var(--text-secondary); font: 600 12px/1.3 var(--font-mono); letter-spacing: 0; text-transform: none; }
+.rewardBreakdown small { color: var(--text-tertiary); font: 500 9px/1.3 var(--font-mono); }
+
+.fallbackCard { border: 1px solid var(--border); border-radius: var(--radius-inset, 4px); background: var(--surface-cell); display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 32%); min-width: 0; overflow: hidden; }
+.fallbackPost { display: flex; flex-direction: column; gap: 16px; min-height: 260px; min-width: 0; padding: 18px 22px; }
+.fallbackAuthor { align-items: center; display: flex; gap: 12px; min-width: 0; }
+.fallbackAuthor > span { display: grid; gap: 5px; min-width: 0; }
+.fallbackAuthor strong { color: var(--text); font: 650 13px/1.2 var(--font-mono); overflow-wrap: anywhere; }
+.fallbackAuthor small { color: var(--text-tertiary); font: 500 9px/1.2 var(--font-mono); }
+.fallbackAvatar { flex: none; height: 36px; width: 36px; }
+.fallbackPost p { align-content: center; color: var(--text-tertiary); flex: 1; font: 500 13px/1.4 var(--font-sans); margin: 0; }
+.fallbackActions { border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; }
+.fallbackActions :is(a, span) { align-items: center; border: 1px solid var(--border); border-radius: 999px; color: var(--text-secondary); display: inline-flex; font: 600 9px/1.2 var(--font-mono); gap: 6px; padding: 7px 10px; text-decoration: none; }
+.fallbackActions a:hover, .fallbackActions a:focus-visible { border-color: var(--text-tertiary); color: var(--text); }
+@media (max-width: 760px) { .fallbackCard { grid-template-columns: 1fr; } .fallbackPost { min-height: 170px; } }
+
+.rewardRail footer {
+  display: flex;
+  align-items: end;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+}
+
+.rewardRail footer a { border: 1px solid var(--border); border-radius: 999px; color: var(--text-secondary); font: 650 9px/1.2 var(--font-mono); padding: 6px 9px; text-decoration: none; }
+.proofButton { border: 1px solid var(--border); border-radius: 999px; color: var(--text-secondary); cursor: pointer; background: transparent; font: 650 8px/1.2 var(--font-mono); padding: 5px 8px; }
+.rewardRail footer a:hover, .proofButton:hover, .rewardRail footer a:focus-visible, .proofButton:focus-visible { border-color: var(--text-tertiary); color: var(--text); }
+
+@keyframes reward-status-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--product-accent) 0%, transparent); }
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--product-accent) 14%, transparent); }
+}
+
+@media (max-width: 760px) {
+  .rewardRail { min-height: 244px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress li[data-active="true"] > i { animation: none; }
+}
+
+/* Participant variant (the participant's own page, `/me` v2). The wrapper is
+   a size container, so the card's own width sets its columns; the post card
+   itself does this in MeasuredSignalCard's participant variant. The narrower
+   reward rail keeps every amount on one line: an amount only shrinks when its
+   length (--reward-amount-chars, set by the card) would not fit the rail. */
+.participantCard { min-width: 0; container-type: inline-size; }
+.participantCard .rewardRail { container-type: inline-size; }
+.participantCard .rewardLead :is(b, .paidAmountLink) {
+  font-size: min(clamp(25px, 2.6vw, 34px), calc(100cqi / (var(--reward-amount-chars, 12) * .6)));
+  white-space: nowrap;
+}
+.participantCard .rewardBreakdown strong { white-space: nowrap; }
+.participantCard .fallbackCard { grid-template-columns: minmax(0, 1fr) clamp(240px, 32%, 320px); }
+
+@container (max-width: 639px) {
+  .participantCard .fallbackCard { grid-template-columns: minmax(0, 1fr); }
+  .participantCard .fallbackPost { min-height: 170px; }
+}
+
+/* The public board opts into compact mobile post actions; the participant
+   page retains its own container layout. */
+.boardCard { min-width: 0; }
+@media (max-width: 760px) {
+  .boardCard .rewardRail { min-height: 0; grid-template-rows: auto auto auto; gap: 12px; padding: 14px 15px; }
+  .boardCard .rewardLead { gap: 6px; padding-top: 0; }
+  .boardCard .rewardLead p { min-height: 0; font-size: 9px; }
+  .boardCard .paidAmountLink { flex-wrap: wrap; gap: 4px 8px; }
+  .boardCard .progress { align-self: start; margin: 4px 2px 0; }
+  .boardCard .rewardBreakdown { gap: 6px; padding-top: 9px; }
+  .boardCard .fallbackPost { min-height: 0; gap: 12px; padding: 14px 15px; }
+  .boardCard .fallbackActions :is(a, span) { min-height: 28px; padding-block: 3px; }
+  .boardCard .rewardRail footer { padding-top: 9px; }
+}

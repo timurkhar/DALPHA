@@ -1,0 +1,225 @@
+.showcase {
+  position: relative;
+  min-height: 390px;
+  display: grid;
+  align-content: space-between;
+  overflow: hidden;
+  margin-top: -7px;
+  border: 1px solid var(--line-strong);
+  border-top-color: color-mix(in srgb, var(--entity-account) 48%, var(--line-strong));
+  border-radius: var(--radius-section, 8px);
+  color: var(--text);
+  background: color-mix(in srgb, var(--workspace) 94%, transparent);
+  isolation: isolate;
+}
+
+.showcase::before {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 22px;
+  width: min(240px, 30%);
+  height: 2px;
+  content: "";
+  background: var(--entity-account);
+  outline: 1px solid color-mix(in srgb, var(--entity-account) 30%, transparent);
+}
+
+.atmosphere {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--text) 72%, var(--entity-account));
+  opacity: .48;
+  mask-image: linear-gradient(90deg, transparent 2%, #000 24%, #000 90%, transparent);
+}
+
+.atmosphere svg { width: 100%; height: 100%; display: block; }
+.orbit,
+.orbitSecondary,
+.checkpointPath {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.orbit { stroke: currentColor; stroke-width: .8; stroke-opacity: .16; }
+.orbitSecondary { stroke: currentColor; stroke-width: .65; stroke-opacity: .09; }
+.checkpointPath {
+  stroke: color-mix(in srgb, var(--entity-account) 72%, var(--text));
+  stroke-width: 1.7;
+  stroke-dasharray: 8 5;
+  animation: account-call-path 8s linear infinite;
+}
+.checkpointArea { opacity: .65; }
+.checkpointHalo {
+  fill: none;
+  stroke: color-mix(in srgb, var(--entity-account) 52%, transparent);
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: account-call-pulse 2.8s ease-in-out infinite;
+}
+.checkpoint { fill: var(--text); stroke: var(--workspace); stroke-width: 1.4; }
+.checkpointLabel { fill: var(--text-tertiary); font: 650 8px var(--font-mono); letter-spacing: .1em; }
+
+.scanLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -12%;
+  width: 12%;
+  border-right: 1px solid color-mix(in srgb, var(--entity-account) 42%, transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--entity-account) 7%, transparent));
+  animation: account-call-scan 5.2s linear infinite;
+}
+
+.header,
+.content,
+.checkpointStrip { position: relative; z-index: 2; }
+
+.header {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 17px 20px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
+  background: color-mix(in srgb, var(--workspace) 82%, transparent);
+}
+.header > div:first-child { min-width: 0; display: flex; align-items: center; gap: 13px; }
+.rank { color: var(--text-tertiary); font: 650 9px/1 var(--font-mono); }
+.identity { min-width: 0; display: grid; gap: 3px; }
+.identity a { display: inline-flex; align-items: center; gap: 6px; color: var(--entity-ticker); font-size: 19px; font-weight: 700; letter-spacing: -.025em; text-decoration: none; }
+.identity a:hover { color: color-mix(in srgb, var(--entity-ticker) 76%, var(--text)); }
+.identity small { color: var(--text-tertiary); font: 550 9px/1.2 var(--font-mono); }
+
+.navigation { display: flex; align-items: center; gap: 6px; }
+.navigation > span { margin-right: 5px; color: var(--text-tertiary); font: 600 8px/1 var(--font-mono); }
+.navigation button {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  background: var(--surface-cell, var(--telemetry));
+  cursor: pointer;
+}
+.navigation button:hover { border-color: var(--line-strong); color: var(--text); }
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(290px, .72fr);
+  gap: 1px;
+  margin: 46px 20px 20px;
+  border: 1px solid color-mix(in srgb, var(--line-strong) 84%, transparent);
+  border-radius: var(--radius-cell, 6px);
+  background: var(--border);
+}
+.evidence,
+.outcome { min-width: 0; background: color-mix(in srgb, var(--workspace) 91%, transparent); }
+.evidence { display: grid; align-content: start; gap: 15px; padding: 20px; }
+.evidence > span,
+.outcomeLabel { color: var(--text-tertiary); font: 650 8px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.evidence p { max-width: 850px; margin: 0; color: var(--text); font-size: 14px; line-height: 1.58; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; padding-top: 3px; }
+
+.outcome { display: grid; align-content: start; gap: 13px; padding: 19px; }
+.primaryOutcome { display: flex; align-items: baseline; gap: 10px; }
+.primaryOutcome strong { color: var(--text); font: 760 34px/.95 var(--font-mono); letter-spacing: -.06em; }
+.primaryOutcome em { color: var(--text-secondary); font: 700 12px/1 var(--font-mono); font-style: normal; }
+.showcase[data-tone="positive"] .primaryOutcome em { color: var(--green); }
+.showcase[data-tone="negative"] .primaryOutcome em { color: var(--red); }
+.retention { display: flex; justify-content: space-between; gap: 10px; color: var(--text-tertiary); font: 680 10px/1.2 var(--font-mono); }
+.retention em { color: inherit; font-style: normal; }
+.retention[data-tone="positive"] { color: var(--green); }
+.retention[data-tone="negative"] { color: var(--red); }
+.outcome dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; background: var(--border); }
+.outcome dl > div { min-width: 0; display: grid; gap: 5px; padding: 9px; background: var(--surface-inset, var(--workspace)); }
+.outcome dt { color: var(--text-tertiary); font: 650 7px/1 var(--font-mono); text-transform: uppercase; }
+.outcome dd { overflow: hidden; margin: 0; color: var(--text); text-overflow: ellipsis; font: 680 10px/1.2 var(--font-mono); white-space: nowrap; }
+.outcome dd small { color: var(--text-tertiary); font-size: 8px; }
+.outcome > p { margin: 0; color: var(--text-tertiary); font: 550 8px/1.45 var(--font-mono); }
+
+.checkpointStrip {
+  min-height: 34px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--workspace) 92%, transparent);
+}
+.checkpointStrip span { display: flex; align-items: center; gap: 8px; padding: 0 20px; border-right: 1px solid var(--border); color: var(--text-tertiary); font: 600 8px/1 var(--font-mono); text-transform: uppercase; }
+.checkpointStrip span:last-child { border-right: 0; }
+.checkpointStrip i { width: 5px; height: 5px; display: block; border: 1px solid currentColor; background: var(--workspace); }
+.checkpointStrip span:nth-child(2) i { color: var(--entity-account); }
+.checkpointStrip span:nth-child(3) i { animation: account-call-pulse 2.8s ease-in-out infinite; }
+
+@keyframes account-call-path { to { stroke-dashoffset: -104; } }
+@keyframes account-call-scan { to { transform: translateX(940%); } }
+@keyframes account-call-pulse { 0%, 100% { opacity: .35; transform: scale(.72); } 50% { opacity: 1; transform: scale(1.18); } }
+
+@media (max-width: 880px) {
+  .content { grid-template-columns: 1fr; margin-top: 26px; }
+  .outcome dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .showcase { touch-action: pan-y; }
+  .atmosphere {
+    position: relative;
+    z-index: auto;
+    inset: auto;
+    grid-row: 3;
+    height: 128px;
+    width: min(640px, calc(100% - 40px));
+    justify-self: center;
+    margin: 0 20px 12px;
+    opacity: .85;
+    mask-image: none;
+    pointer-events: none;
+  }
+  .checkpointLabel { font-size: 16px; }
+  .header { grid-row: 1; }
+  .content { grid-row: 2; }
+  .checkpointStrip { grid-row: 4; }
+  .actions { gap: 5px; }
+  .actions > a, .actions > button { min-height: 28px; height: 28px; padding: 0 8px; font-size: 9px; }
+  .evidence > span { font: 500 9px/1.3 var(--font-mono); letter-spacing: 0; text-transform: none; }
+}
+
+@media (max-width: 600px) {
+  .showcase { min-height: 0; }
+  .header { min-height: 54px; gap: 10px; padding: 10px 12px; }
+  .header > div:first-child { gap: 7px; }
+  .identity a { font-size: 17px; }
+  .navigation { flex-shrink: 0; gap: 4px; }
+  .navigation > span { margin-right: 1px; }
+  .navigation button { width: 28px; height: 28px; }
+  .content { margin: 10px; }
+  .evidence, .outcome { padding: 12px; gap: 10px; }
+  .evidence p { font-size: 12px; }
+  .outcome dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .outcome dl > div { padding: 8px 6px; }
+  .outcome dt { font-size: 7px; line-height: 1.3; }
+  .outcome dd { font-size: 9px; }
+  .outcome dd small { display: block; margin-top: 2px; }
+  .primaryOutcome { flex-wrap: wrap; gap: 7px; }
+  .primaryOutcome strong { font-size: 29px; }
+  .primaryOutcome em { font-size: 10px; }
+  .retention { flex-wrap: wrap; font-size: 9px; }
+  .atmosphere { width: calc(100% - 24px); height: 110px; margin: 0 12px 10px; }
+  .checkpointLabel { font-size: 20px; }
+  .checkpointStrip { min-height: 32px; }
+  .checkpointStrip span { gap: 4px; padding: 6px; font-size: 7px; line-height: 1.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkpointPath,
+  .checkpointHalo,
+  .scanLine,
+  .checkpointStrip span:nth-child(3) i { animation: none !important; }
+  .scanLine { display: none; }
+}

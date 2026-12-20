@@ -1,0 +1,18 @@
+.mark {
+  flex: 0 0 auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.lightOnly { display: none; }
+:global(.theme-light) .darkOnly { display: none; }
+:global(.theme-light) .lightOnly { display: block; }

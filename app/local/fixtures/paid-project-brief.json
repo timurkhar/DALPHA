@@ -1,0 +1,68 @@
+{
+  "title": "Paid",
+  "symbol": "PAID",
+  "oneLineSummary": "Launchpad product pairing pump.fun tokens to X handles for direct fiat fee distribution via X Money.",
+  "projectType": "product",
+  "status": "EARLY_UNVERIFIED",
+  "currentStage": "Live payouts claimed; Telegram launched for daily updates; fee allocation changed to 100% buyback and burn of $PAID.",
+  "keyTakeaways": [
+    "Payout mechanism routes pump.fun creator fees directly to X handles via X Money.",
+    "$850K claimed distributed in the first four days.",
+    "100% of $PAID creator fees redirected to token buyback and burn starting on day four."
+  ],
+  "evidenceSummary": {
+    "citedSources": 11,
+    "verifiedFacts": 0
+  },
+  "details": {
+    "originStory": "The project launched through pump.fun on Solana with X integration for fiat payouts to handles and an early focus on creator-fee routing.",
+    "narrative": {
+      "mainStory": "Orbit Labs lets creators launch pump.fun tokens and route a share of trading fees as direct fiat payouts to linked X handles through X Money. Token launches generate creator fees that flow to X users; the $PAID token itself receives fees allocated to buybacks.",
+      "origin": "Launched through pump.fun on Solana; the official X account began publishing product announcements within the first days of operation.",
+      "currentAngle": "Rapid rollout of payout proofs and fee-structure updates is driving creator adoption and token launches tied to the platform.",
+      "realityVsClaims": "Public posts claim $850K in payouts from $1.6M in fees after four days and describe an X Money integration for routing pump.fun token fees. These figures remain project-reported in the stored evidence."
+    },
+    "social": {
+      "activityState": "growing",
+      "interestType": "mixed",
+      "activitySummary": "The official account posted a major fee-allocation update, buyback and burn plans, and daily Telegram updates; users are actively launching tokens through the platform and referring to payouts.",
+      "topics": [
+        "pump.fun launches",
+        "X Money payouts",
+        "fee buyback"
+      ],
+      "importantAccounts": [
+        "@Orbit Labs"
+      ],
+      "notableMentions": [
+        {
+          "account": "@fixture-researcher",
+          "summary": "Example cited account view for layout review.",
+          "sourceUrl": "https://example.com/fixture-post"
+        }
+      ]
+    },
+    "recentDevelopments": [],
+    "publicTeam": [],
+    "verifiedFacts": [],
+    "socialRisks": [],
+    "catalysts": [
+      "Telegram engagement",
+      "New launch incentives",
+      "X Money payout proofs",
+      "Fee buyback announcement"
+    ],
+    "nextChecks": [
+      "Review the daily Telegram updates",
+      "Follow additional payout examples"
+    ],
+    "scores": {
+      "project_reality": 40,
+      "social_authenticity": 50,
+      "narrative_strength": 60,
+      "public_team_reputation": 20,
+      "confidence": 50
+    }
+  },
+  "researchedAt": "2026-09-20T10:30:59.801801+00:00"
+}

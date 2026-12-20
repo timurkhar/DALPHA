@@ -1,0 +1,118 @@
+/* Reserved DALPHA Launchpad surface.
+   The locked treatment (veiled stage + notice) matches the Token Board
+   pre-launch preview, but what sits under the veil is the launch workspace
+   itself, so the two reserved products are not the same page twice. */
+.page { display: grid; gap: 14px; }
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.previewBoard {
+  position: relative;
+  min-height: 590px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-section, 8px);
+  background: var(--panel);
+}
+.previewStage { position: relative; min-height: 590px; overflow: hidden; }
+.previewWorkspace {
+  display: grid;
+  grid-template-columns: minmax(420px, 1.2fr) minmax(320px, .8fr);
+  min-height: 590px;
+  opacity: .42;
+  filter: blur(2.6px);
+  transform: scale(1.006);
+  transform-origin: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.previewForm { display: grid; align-content: start; gap: 20px; padding: 30px 32px; border-right: 1px solid var(--line); }
+.previewFormTitle { width: 196px; height: 13px; border-radius: 2px; background: var(--text-secondary); opacity: .68; }
+.previewIdentity { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; }
+.previewArtwork { height: 96px; border: 1px dashed var(--line-strong); border-radius: var(--radius-cell, 6px); background: var(--surface-inset); }
+.previewIdentityLines { display: grid; gap: 9px; }
+.previewField { display: grid; gap: 9px; }
+.previewLabel { width: 96px; height: 8px; border-radius: 2px; background: var(--text-tertiary); opacity: .64; }
+.previewLabelShort { width: 62px; height: 8px; border-radius: 2px; background: var(--text-tertiary); opacity: .64; }
+.previewInput,
+.previewInputWide,
+.previewInputShort { height: 38px; border: 1px solid var(--line-strong); border-radius: var(--radius-cell, 6px); background: var(--surface-inset); }
+.previewInputWide { width: 100%; }
+.previewInput { width: 74%; }
+.previewInputShort { width: 46%; }
+.previewSubmit { width: 172px; height: 40px; margin-top: 4px; border: 1px solid var(--line-strong); border-radius: var(--radius-status, 999px); background: var(--surface-highlight); }
+
+.previewSide { display: grid; align-content: start; background: var(--workspace); }
+.previewCurve { display: grid; gap: 14px; padding: 28px; border-bottom: 1px solid var(--line); }
+.previewCurve svg { width: 100%; height: 112px; overflow: visible; }
+.previewCurve polyline { fill: none; stroke: var(--accent-soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.previewAttach { display: grid; gap: 11px; padding: 28px; }
+.previewLine { width: 92%; height: 7px; border-radius: 2px; background: var(--text-tertiary); opacity: .5; }
+.previewLineShort { width: 64%; height: 7px; border-radius: 2px; background: var(--text-tertiary); opacity: .5; }
+
+.previewVeil {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--surface-section) 32%, transparent);
+  pointer-events: none;
+}
+
+.previewNotice {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: min(520px, calc(100% - 36px));
+  display: grid;
+  justify-items: center;
+  gap: 11px;
+  padding: 22px 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-section, 8px);
+  background: var(--surface-section);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+.previewBadge {
+  min-height: 23px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, var(--accent-soft) 42%, var(--line));
+  border-radius: var(--radius-status, 999px);
+  color: var(--accent-soft);
+  background: var(--surface-inset);
+  font: 750 8px/1 var(--font-mono);
+  letter-spacing: .08em;
+}
+.previewBadge i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.previewNotice > strong { color: var(--text); font-size: clamp(18px, 2vw, 24px); line-height: 1.15; }
+.previewNotice p { max-width: 440px; margin: 0; color: var(--text-secondary); font-size: 11.5px; line-height: 1.55; }
+.previewNotice small { color: var(--text-tertiary); font: 550 8px/1.35 var(--font-mono); }
+
+@media (max-width: 1120px) {
+  .previewWorkspace { grid-template-columns: 1fr; }
+  .previewForm { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+
+@media (max-width: 620px) {
+  .previewBoard, .previewStage, .previewWorkspace { min-height: 520px; }
+  .previewForm { padding: 22px 20px; }
+  .previewIdentity { grid-template-columns: 72px minmax(0, 1fr); }
+  .previewArtwork { height: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *, .page *::before, .page *::after { animation: none !important; transition: none !important; }
+}

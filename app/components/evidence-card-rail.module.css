@@ -1,0 +1,77 @@
+.rail {
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-inline: 2px;
+}
+
+.controls button {
+  width: 30px;
+  height: 30px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  background: var(--surface-cell, var(--telemetry));
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+
+.controls button:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+  background: var(--surface-section, var(--panel));
+}
+
+.controls button:focus-visible,
+.viewport:focus-visible {
+  outline: 2px solid var(--accent-dry);
+  outline-offset: 2px;
+}
+
+.viewport {
+  min-width: 0;
+  display: grid;
+  grid-auto-columns: 100%;
+  grid-auto-flow: column;
+  gap: 10px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding: 14px 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--workspace);
+  scroll-behavior: smooth;
+  scroll-snap-type: inline mandatory;
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.viewport > * {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 720px) {
+  .viewport {
+    grid-auto-columns: minmax(270px, 94%);
+    padding: 9px 9px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controls button {
+    transition: none;
+  }
+
+  .viewport {
+    scroll-behavior: auto;
+  }
+}

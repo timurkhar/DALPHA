@@ -1,0 +1,337 @@
+.root {
+  position: relative;
+  z-index: 0;
+  overflow: visible;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background:
+    repeating-radial-gradient(circle at 18px 16px, rgba(241, 241, 236, 0.018) 0 1px, transparent 1px 8px),
+    color-mix(in srgb, var(--inset) 78%, transparent);
+}
+
+.controls {
+  position: relative;
+  z-index: 3;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--inset) 84%, transparent);
+}
+
+.controlLabel {
+  display: grid;
+  gap: 4px;
+  color: var(--secondary);
+  font: 650 9px/1.2 var(--mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.controlLabel small {
+  color: var(--tertiary);
+  font: 500 8px/1.2 var(--mono);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.controlGroups {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.historyNavigator {
+  display: grid;
+  grid-template-columns: auto minmax(104px, auto) auto;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--cell);
+}
+
+.historyNavigator button {
+  min-height: 28px;
+  padding: 0 12px;
+  border: 0;
+  color: var(--secondary);
+  background: transparent;
+  font: 600 8px/1 var(--mono);
+  cursor: pointer;
+}
+
+.historyNavigator button:first-child { border-right: 1px solid var(--border); }
+.historyNavigator button:last-child { border-left: 1px solid var(--border); }
+.historyNavigator button:hover:not(:disabled) { color: var(--text); background: var(--hover); }
+.historyNavigator button:disabled { color: var(--tertiary); cursor: default; opacity: .38; }
+.historyNavigator span { padding: 0 8px; color: var(--secondary); font: 600 8px/1 var(--mono); text-align: center; white-space: nowrap; }
+
+.commandBar {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--cell);
+}
+
+.commandBar button {
+  min-height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--tertiary);
+  background: transparent;
+  font: 600 8px/1 var(--mono);
+  cursor: pointer;
+}
+
+.commandBar button:last-child { border-right: 0; }
+.commandBar button:hover { color: var(--text); background: var(--hover); }
+.commandBar button[aria-pressed="true"] {
+  color: var(--text);
+  background: var(--hover);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.plot {
+  position: relative;
+  z-index: 2;
+  min-height: 340px;
+  overflow: visible;
+}
+
+.cognitiveBackdrop {
+  position: absolute;
+  z-index: 1;
+  top: -112px;
+  left: 50%;
+  width: 108%;
+  max-width: none;
+  height: calc(100% + 370px);
+  display: block;
+  opacity: .27;
+  filter: contrast(1.03);
+  mix-blend-mode: screen;
+  transform: translate3d(-50%, 0, 0) scale(1.01);
+  transform-origin: 50% 32%;
+  pointer-events: none;
+}
+
+.cognitiveBackdrop[data-ready="true"] {
+  opacity: .32;
+}
+
+:global(.theme-light) .cognitiveBackdrop {
+  mix-blend-mode: multiply;
+}
+
+.cognitiveBackdrop[data-motion="active"] {
+  animation: cognitive-installation-drift 8s ease-in-out infinite alternate;
+}
+
+.plot svg {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 340px;
+  display: block;
+  background: color-mix(in srgb, var(--inset) 16%, transparent);
+  outline: none;
+}
+
+.plot svg:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.grid path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.axis text {
+  fill: var(--tertiary);
+  font: 8px var(--mono);
+}
+
+.area {
+  fill: url("#corpus-area");
+  opacity: .28;
+}
+
+.line {
+  --chart-signal-color: var(--accent);
+  fill: none;
+  stroke: var(--chart-signal-color);
+  stroke-width: 2.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.line[data-metric="tokens"] { --chart-signal-color: var(--amber); }
+.line[data-metric="relationships"] { --chart-signal-color: var(--secondary); }
+.line[data-metric="signals"] { --chart-signal-color: var(--green); }
+
+.estimatedLine {
+  opacity: .58;
+  stroke-dasharray: 5 5;
+}
+
+.points {
+  --chart-signal-color: var(--accent);
+  fill: var(--inset);
+  stroke: var(--chart-signal-color);
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+}
+
+.points[data-metric="tokens"] { --chart-signal-color: var(--amber); }
+.points[data-metric="relationships"] { --chart-signal-color: var(--secondary); }
+.points[data-metric="signals"] { --chart-signal-color: var(--green); }
+
+.latestPoint {
+  fill: var(--chart-signal-color);
+}
+
+.cursor {
+  fill: none;
+  stroke: var(--secondary);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.hit rect {
+  fill: transparent;
+  cursor: crosshair;
+  outline: none;
+}
+
+.hit rect:focus { fill: color-mix(in srgb, var(--accent) 4%, transparent); }
+
+.metricEmpty {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 7px;
+  padding: 28px;
+  color: var(--tertiary);
+  text-align: center;
+  pointer-events: none;
+}
+
+.metricEmpty strong {
+  color: var(--secondary);
+  font: 650 12px/1.2 var(--mono);
+}
+
+.metricEmpty span {
+  max-width: 440px;
+  font: 9px/1.45 var(--font-sans);
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 4;
+  top: 14px;
+  width: min(248px, 44%);
+  display: grid;
+  gap: 7px;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--secondary);
+  background: color-mix(in srgb, var(--cell) 94%, transparent);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.tooltip > strong { color: var(--text); font: 650 10px/1.2 var(--mono); }
+.tooltip > span { display: flex; justify-content: space-between; gap: 12px; font: 600 9px/1.25 var(--mono); }
+.tooltip em { color: var(--text); font-style: normal; }
+.tooltip em[data-tone="positive"] { color: var(--green); }
+.tooltip em[data-tone="negative"] { color: var(--red); }
+.tooltip small { color: var(--tertiary); font: 8px/1.45 var(--mono); }
+
+.emptyRoot {
+  min-height: 250px;
+  overflow: hidden;
+}
+
+.emptyRoot .cognitiveBackdrop {
+  top: -88px;
+  height: 460px;
+  opacity: .24;
+}
+
+.empty {
+  position: relative;
+  z-index: 3;
+  min-height: 250px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 7px;
+  padding: 28px;
+  color: var(--tertiary);
+  text-align: center;
+}
+
+.empty strong {
+  color: var(--secondary);
+  font: 650 12px/1.2 var(--font-mono);
+}
+
+.empty span {
+  max-width: 430px;
+  font: 9px/1.45 var(--font-sans);
+}
+
+@keyframes cognitive-installation-drift {
+  0% { transform: translate3d(-51.2%, -3px, 0) scale(1.005); }
+  50% { transform: translate3d(-48.8%, 3px, 0) scale(1.025); }
+  100% { transform: translate3d(-50%, -1px, 0) scale(1.01); }
+}
+
+@media (max-width: 980px) {
+  .controls { align-items: stretch; flex-direction: column; }
+  .controlGroups { align-items: stretch; flex-direction: column; }
+  .commandBar { overflow-x: auto; }
+  .commandBar button { flex: 1 0 auto; }
+  .cognitiveBackdrop {
+    height: calc(100% + 430px);
+    width: 118%;
+  }
+}
+
+@media (max-width: 680px) {
+  .plot,
+  .plot svg { min-height: 276px; height: 276px; }
+  .tooltip {
+    left: 50% !important;
+    width: calc(100% - 24px);
+  }
+  .cognitiveBackdrop {
+    top: -56px;
+    height: calc(100% + 500px);
+    width: 145%;
+    opacity: .16;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root:not([data-motion-preference="on"]) .cognitiveBackdrop,
+  .root:not([data-motion-preference="on"]) .area { animation: none; }
+  .root:not([data-motion-preference="on"]) .cognitiveBackdrop { opacity: .12; }
+}

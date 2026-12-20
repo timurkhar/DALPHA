@@ -1,0 +1,9 @@
+.content { min-width: 0; }
+.blocks { display: grid; gap: 14px; }
+.blocks section { min-width: 0; }
+.blocks h4 { margin: 0 0 5px; color: var(--text-secondary); font: 600 11px/1.4 var(--font-mono); }
+.blocks p { margin: 0; color: var(--text); font: 400 14px/1.65 var(--font-sans); white-space: pre-line; overflow-wrap: anywhere; }
+.disclosure { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+.disclosure summary { color: var(--text-secondary); font: 600 12px/1.5 var(--font-sans); cursor: pointer; }
+.disclosure[open] summary { margin-bottom: 14px; }
+.window { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 9px; margin-top: 12px; color: var(--text-tertiary); font: 500 10px/1.6 var(--font-mono); }
